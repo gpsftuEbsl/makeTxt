@@ -4,19 +4,28 @@
 #include <Windows.h>
 
 using namespace std;
-
-void createFile(const string& filePath1, int pathSize, int *num) {
+/*說明文字:這個程式是用來生成檔案的，同時也可以刪除檔案和讀取檔案*/
+void createFile(const string& filePath1, int pathSize, int* num) {
     // 檔案1是否已存在
     ifstream inFile(filePath1);
     if (inFile.is_open()) {
         // 檔案1已存在，所以想創建檔案2
-        string filePath2 = (filePath1).substr(0, pathSize-4) + '(' + to_string(++(*num)) + ").txt";
+        string filePath2 = (filePath1).substr(0, pathSize - 4) + '(' + to_string(++(*num)) + ").txt";
         createFile(filePath2, pathSize, num);
     }
     else {
         // 否則建立檔案一，否則建立檔案二......
         ofstream outFile(filePath1);
-        cout << filePath1 << " has been created!" << endl;
+        cout << filePath1 << " has been created!\n";
+        if ((*num % 3) == 0) {
+            cout << "enter password to stop program! ↑_(ΦwΦ;)Ψ\n";
+        }
+        else if ((*num % 3) == 1) {
+            cout << "password???\\(\\A/#)/Ψ enter  to stop program!\n";
+        }
+        else if ((*num % 3) == 2) {
+            cout << "  Ψ(｀◇´)Ψ enter password!!!!!\n";
+        }
         outFile << "number: " << *num << endl;
         for (int i = 0; i < 10; i++) {
             outFile << "!!!enter password in the FIRST file!!!";
@@ -48,18 +57,44 @@ bool checkPassword(const string& filePath) {
 int main() {
     string myFile = "C:\\Users\\Terry\\Desktop\\file.txt";
     string keyFile = "C:\\Users\\Terry\\Desktop\\DON'T DELET THIS!!!ENTER YOUR PASSWORD!!!.txt";
+    cout << "myFile path =\n" << myFile << endl << endl;
+    cout << "keyFile path(which you can enter password to stop the program) =\n" << keyFile << endl << endl;
+    cout << "do you want to change any path?(y/n)\n";
+    char ans;
+    cin >> ans;
+    if (ans == 'Y' || ans == 'y') {
+        cout << "do you want to change path of myFile?(y/n)\n";
+        cin >> ans;
+        if (ans == 'y' || ans == 'Y') {
+            cout << "please input new path of myFile\n";
+        }
+        cout << "do you want to change path of keyFile?(y/n)\n";
+        cin >> ans;
+        if (ans == 'y' || ans == 'Y') {
+            cout << "please input new path of keyFile\n";
+        }
+    }
+    else if (ans == 'N' || ans == 'n') {
+        cout << "ok, nothing change.\n";
+    }
+    cout << "processing...\n";
+    Sleep(2000);
     int myPathSize = myFile.size();
     int cnt = 1;
+    int sleepTime = 300;
 
     // 創建鑰匙檔案
     ofstream outFile(keyFile);
-    outFile << "Enter your password here!(delete all text)" << endl;
+    outFile << "Enter your password here!(delete all text ans press Ctrl+S to save)" << endl;
     outFile.close();
 
     while (!checkPassword(keyFile)) {
         createFile(myFile, myPathSize, &cnt);
         cout << "\a" << endl;
-        Sleep(200);
+        Sleep(sleepTime);
+        if (sleepTime >= 100 && (cnt+(sleepTime-300)) >= 20) {
+            sleepTime -= 20;
+        }
     }
     string deletFile = myFile;
     for (int i = 2; i <= cnt; i++) {
