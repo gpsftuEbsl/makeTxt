@@ -24,11 +24,11 @@ void createFile(const string& filePath1, int pathSize, int* num) {
             cout << "password???\\(\\A/#)/Ψ enter  to stop program!\n";
         }
         else if ((*num % 3) == 2) {
-            cout << "  Ψ(｀◇´)Ψ enter password!!!!!\n";
+            cout << "  Ψ(｀◇´)Ψ enter password!!!!! find passward in any file!\n";
         }
         outFile << "number: " << *num << endl;
         for (int i = 0; i < 10; i++) {
-            outFile << "!!!enter password in the FIRST file!!!";
+            outFile << "!!!enter password=12345 in the FIRST file!!!";
         }
         outFile.close();
     }
@@ -65,13 +65,23 @@ int main() {
     if (ans == 'Y' || ans == 'y') {
         cout << "do you want to change path of myFile?(y/n)\n";
         cin >> ans;
+        cin.ignore();
         if (ans == 'y' || ans == 'Y') {
             cout << "please input new path of myFile\n";
+            getline(cin, myFile);
+            cout << "new path =\n";
+            cout << myFile << endl;
+            cout << "check again(or program may broken!)\n\n";
         }
         cout << "do you want to change path of keyFile?(y/n)\n";
         cin >> ans;
+        cin.ignore();
         if (ans == 'y' || ans == 'Y') {
             cout << "please input new path of keyFile\n";
+            getline(cin, keyFile);
+            cout << "new path =\n";
+            cout << keyFile << endl;
+            cout << "check again(or program may broken!)\n\n";
         }
     }
     else if (ans == 'N' || ans == 'n') {
@@ -92,7 +102,7 @@ int main() {
         createFile(myFile, myPathSize, &cnt);
         cout << "\a" << endl;
         Sleep(sleepTime);
-        if (sleepTime >= 100 && (cnt+(sleepTime-300)) >= 20) {
+        if (sleepTime >= 100 && (cnt + (sleepTime - 300)) >= 20) {
             sleepTime -= 20;
         }
     }
