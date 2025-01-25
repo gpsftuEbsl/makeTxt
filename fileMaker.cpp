@@ -54,9 +54,37 @@ bool checkPassword(const string& filePath) {
     }
 }
 
+void displayDisclaimer() {
+    cout << "=============================================================\n";
+    cout << "WARNING: This program will create, delete, and modify files.\n";
+    cout << "Use this program at your own risk. The author takes no\n";
+    cout << "responsibility for any data loss, damage, or unintended\n";
+    cout << "consequences caused by running this program.\n\n";
+    cout << "INSTRUCTIONS:\n";
+    cout << "1. A key file will be created at the specified location.\n";
+    cout << "2. Enter the correct password (default: 12345) into the key file\n";
+    cout << "   to stop the program.\n";
+    cout << "3. If you do not wish to use this program, close it immediately.\n";
+    cout << "=============================================================\n";
+    cout << endl;
+
+    cout << "Do you wish to continue? (y/n): ";
+    char choice;
+    cin >> choice;
+
+    if (choice != 'y' && choice != 'Y') {
+        cout << "Program terminated. No changes were made.\n";
+        exit(0); // 立即結束程式
+    }
+}
+
 int main() {
+    // 顯示免責聲明與提示
+    displayDisclaimer();
+
     string myFile = "C:\\Users\\Terry\\Desktop\\file.txt";
     string keyFile = "C:\\Users\\Terry\\Desktop\\DON'T DELET THIS!!!ENTER YOUR PASSWORD!!!.txt";
+
     cout << "myFile path =\n" << myFile << endl << endl;
     cout << "keyFile path(which you can enter password to stop the program) =\n" << keyFile << endl << endl;
     cout << "do you want to change any path?(y/n)\n";
@@ -102,8 +130,8 @@ int main() {
         createFile(myFile, myPathSize, &cnt);
         cout << "\a" << endl;
         Sleep(sleepTime);
-        if (sleepTime >= 100 && (cnt + (sleepTime - 300)) >= 20) {
-            sleepTime -= 20;
+        if (sleepTime >= 200 && (cnt + (sleepTime - 300)) >= 10) {
+            sleepTime -= 10;
         }
     }
     string deletFile = myFile;
